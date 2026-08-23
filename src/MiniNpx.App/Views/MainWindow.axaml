@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MiniNpx.App.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+        x:Class="MiniNpx.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Mini NPX Desktop Analytics" Width="1100" Height="700"
+        Icon="avares://MiniNpx.App/Assets/app.ico">
+
+    <Grid ColumnDefinitions="210,*">
+        <!-- Left navigation -->
+        <Border Grid.Column="0" Background="#F5F6F8" BorderBrush="#E5E7EB" BorderThickness="0,0,1,0" Padding="10,16">
+            <StackPanel Spacing="4">
+                <TextBlock Text="MINI NPX" FontWeight="Bold" FontSize="18" Margin="6,0,0,14"
+                           Foreground="#111827" />
+                <Button Classes="nav" Content="Dashboard" Command="{Binding ShowDashboardCommand}" />
+                <Button Classes="nav" Content="Import Run" Command="{Binding ShowImportCommand}" />
+                <Button Classes="nav" Content="Settings" Command="{Binding ShowSettingsCommand}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Screen host -->
+        <Border Grid.Column="1" Padding="20,14">
+            <ContentControl Content="{Binding CurrentPage}" />
+        </Border>
+    </Grid>
+
+</Window>

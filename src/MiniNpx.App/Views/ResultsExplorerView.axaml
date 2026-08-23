@@ -1,0 +1,58 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:MiniNpx.App.ViewModels"
+             xmlns:conv="using:MiniNpx.App.Converters"
+             mc:Ignorable="d" d:DesignWidth="850" d:DesignHeight="620"
+             x:Class="MiniNpx.App.Views.ResultsExplorerView"
+             x:DataType="vm:ResultsExplorerViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+        <TextBlock Classes="h1" Text="Results Explorer" />
+
+<StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <TextBox PlaceholderText="Sample contains..." Width="180" Text="{Binding SampleText}" />
+            <TextBox PlaceholderText="Protein contains..." Width="180" Text="{Binding ProteinText}" />
+            <ComboBox ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" />
+            <Button Content="Search" Command="{Binding SearchCommand}" />
+        </StackPanel>
+
+        <Border Grid.Row="2" Classes="card" Height="300">
+            <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}"
+                      AutoGenerateColumns="False" CanUserSortColumns="False" IsReadOnly="True"
+                      GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Sample Ext ID" Binding="{Binding SampleExternalId}" Width="130" />
+                    <DataGridTextColumn Header="Type" Binding="{Binding SampleType}" Width="70" />
+                    <DataGridTextColumn Header="Protein" Binding="{Binding ProteinId}" Width="110" />
+                    <DataGridTextColumn Header="Protein Name" Binding="{Binding ProteinName}" Width="*" />
+                    <DataGridTextColumn Header="Raw" Binding="{Binding RawValue}" Width="90" />
+                    <DataGridTextColumn Header="Ext Ctrl" Binding="{Binding ExtensionControlValue}" Width="90" />
+                    <DataGridTextColumn Header="Plate Ctrl" Binding="{Binding PlateControlValue}" Width="95" />
+                    <DataGridTextColumn Header="NPX (log2)" Binding="{Binding NormalizedValue, StringFormat='{}{0:F4}'}" Width="100" />
+                    <DataGridTemplateColumn Header="Worst QC" Width="95">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding WorstQcStatus}" FontWeight="SemiBold" VerticalAlignment="Center"
+                                           Foreground="{Binding WorstQcStatus, Converter={x:Static conv:StatusToBrushConverter.Instance}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <TextBlock Grid.Row="3" Text="{Binding TruncationNote}" Classes="muted" Margin="0,6,0,0" />
+
+        <Border Grid.Row="4" Classes="card" CornerRadius="6" Padding="12" Margin="0,10,0,0">
+            <TextBlock Text="{Binding DetailText}" TextWrapping="Wrap" FontSize="13" LineHeight="20" />
+        </Border>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,12,0,0">
+            <Button Content="Back to Dashboard" Command="{Binding BackToDashboardCommand}" />
+        </StackPanel>
+    </Grid>
+
+</UserControl>
+

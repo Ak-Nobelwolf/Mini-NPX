@@ -1,0 +1,10 @@
+{
+  // Mini NPX default QC ruleset (v1). Educational defaults - not Olink criteria.
+  "version": "v1",
+  "rules": [
+    { "code": "QC-001", "severity": "Warning", "threshold": 0.3, "enabled": true },
+    { "code": "QC-002", "severity": "Warning", "threshold": 0.3, "enabled": true },
+    { "code": "QC-003", "severity": "Warning", "threshold": 3.0, "enabled": true },
+    { "code": "QC-004", "severity": "Warning", "threshold": 0.5, "enabled": true }
+  ]
+}

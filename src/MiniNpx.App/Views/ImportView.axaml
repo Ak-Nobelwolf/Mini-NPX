@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:MiniNpx.App.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="850" d:DesignHeight="620"
+             x:Class="MiniNpx.App.Views.ImportView"
+             x:DataType="vm:ImportViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+        <TextBlock Classes="h1" Text="Import Run" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+            <Button Content="Pick CSV File…" Command="{Binding PickFileCommand}" />
+            <TextBlock Text="{Binding FileName}" VerticalAlignment="Center" FontWeight="SemiBold" />
+            <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center"
+                         IsVisible="{Binding IsBusy}" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="{Binding PreviewNote}" Classes="muted" Margin="0,0,0,8" />
+
+        <Border Grid.Row="3" Classes="card">
+            <DataGrid ItemsSource="{Binding PreviewRows}"
+                      AutoGenerateColumns="False" CanUserSortColumns="False" IsReadOnly="True"
+                      GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Run ID" Binding="{Binding RunId}" Width="90" />
+                    <DataGridTextColumn Header="Sample ID" Binding="{Binding SampleId}" Width="130" />
+                    <DataGridTextColumn Header="Type" Binding="{Binding SampleType}" Width="70" />
+                    <DataGridTextColumn Header="Protein" Binding="{Binding ProteinId}" Width="110" />
+                    <DataGridTextColumn Header="Raw" Binding="{Binding RawValue}" Width="90" />
+                    <DataGridTextColumn Header="Ext Ctrl" Binding="{Binding ExtensionControl}" Width="90" />
+                    <DataGridTextColumn Header="Plate Ctrl" Binding="{Binding PlateControl}" Width="100" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <TextBlock Grid.Row="4" Text="{Binding ValidationSummary}" Margin="0,8,0,0" TextWrapping="Wrap"
+                   FontWeight="SemiBold" />
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="10" Margin="0,12,0,0">
+            <Button Content="Validate &amp; Import Run" Command="{Binding ImportCommand}"
+                    IsEnabled="{Binding CanImport}" />
+        </StackPanel>
+    </Grid>
+
+</UserControl>

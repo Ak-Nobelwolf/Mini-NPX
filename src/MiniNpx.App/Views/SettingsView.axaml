@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:MiniNpx.App.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="850" d:DesignHeight="620"
+             x:Class="MiniNpx.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+    <StackPanel>
+        <TextBlock Classes="h1" Text="Settings &amp; Diagnostics" />
+
+        <StackPanel Spacing="4" Margin="0,0,0,16">
+            <TextBlock Text="{Binding AppVersion, StringFormat='App version: {0}'}" />
+            <TextBlock Text="{Binding DatabaseStatus}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding RulesetVersion, StringFormat='Active ruleset version: {0}'}" />
+        </StackPanel>
+
+        <TextBlock Text="Active QC Rules (read from data/config/qc-rules.json):" FontWeight="SemiBold"
+                   Margin="0,0,0,6" />
+        <ItemsControl ItemsSource="{Binding Rules}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Classes="card" Padding="8,5" Margin="0,2,0,0">
+                        <TextBlock Text="{Binding}" FontSize="13" Foreground="#111827" />
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Margin="0,18,0,0" Classes="muted" TextWrapping="Wrap"
+                   Text="Thresholds are fixed in this MVP. Edit qc-rules.json and restart to apply changes." />
+    </StackPanel>
+
+</UserControl>

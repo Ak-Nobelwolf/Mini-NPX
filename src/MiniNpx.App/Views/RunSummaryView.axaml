@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:MiniNpx.App.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="850" d:DesignHeight="620"
+             x:Class="MiniNpx.App.Views.RunSummaryView"
+             x:DataType="vm:RunSummaryViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <TextBlock Classes="h1" Text="Run Summary" />
+
+        <StackPanel Grid.Row="1" Spacing="4" Margin="0,0,0,14">
+            <TextBlock FontWeight="Bold" FontSize="16" Text="{Binding RunName}" />
+            <TextBlock Text="{Binding SourceFile, StringFormat='Source file: {0}'}" Classes="muted" />
+            <TextBlock Text="{Binding RulesetVersion, StringFormat='Ruleset: {0}'}" Classes="muted" />
+            <TextBlock Text="{Binding DurationText, StringFormat='Processing time: {0}'}" Classes="muted" />
+            <TextBlock Text="{Binding Status, StringFormat='Status: {0}'}" FontWeight="SemiBold" />
+        </StackPanel>
+
+        <!-- Count cards -->
+        <UniformGrid Grid.Row="2" Rows="2" Columns="3" Margin="0,0,0,16">
+            <Border Background="#EEF6EE" CornerRadius="6" Padding="14" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{Binding SampleCount}" FontSize="26" FontWeight="Bold" />
+                    <TextBlock Text="Samples" Classes="muted" />
+                </StackPanel>
+            </Border>
+            <Border Background="#EEF6EE" CornerRadius="6" Padding="14" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{Binding ProteinCount}" FontSize="26" FontWeight="Bold" />
+                    <TextBlock Text="Proteins" Classes="muted" />
+                </StackPanel>
+            </Border>
+            <Border Background="#EEF6EE" CornerRadius="6" Padding="14" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{Binding MeasurementCount}" FontSize="26" FontWeight="Bold" />
+                    <TextBlock Text="Measurements" Classes="muted" />
+                </StackPanel>
+            </Border>
+            <Border Background="#E8F0FE" CornerRadius="6" Padding="14" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{Binding PassCount}" FontSize="26" FontWeight="Bold" Foreground="#1B7A2E" />
+                    <TextBlock Text="PASS" Classes="muted" />
+                </StackPanel>
+            </Border>
+            <Border Background="#FFF7E0" CornerRadius="6" Padding="14" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{Binding WarnCount}" FontSize="26" FontWeight="Bold" Foreground="#9C7A00" />
+                    <TextBlock Text="WARN" Classes="muted" />
+                </StackPanel>
+            </Border>
+            <Border Background="#FDECEC" CornerRadius="6" Padding="14" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{Binding FailCount}" FontSize="26" FontWeight="Bold" Foreground="#C22" />
+                    <TextBlock Text="FAIL" Classes="muted" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" VerticalAlignment="Top">
+            <Button Content="QC Review" Command="{Binding OpenQcReviewCommand}" />
+            <Button Content="Results Explorer" Command="{Binding OpenResultsCommand}" />
+            <Button Content="Export" Command="{Binding OpenExportCommand}" />
+            <Button Content="Back to Dashboard" Command="{Binding BackToDashboardCommand}" />
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>
